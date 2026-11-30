@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Linked</title>
+<meta name="theme-color" content="#06071a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="8" cy="16" r="6" stroke="#6b78ff" stroke-width="3"/><circle cx="24" cy="16" r="6" stroke="#a06bff" stroke-width="3"/><path d="M13 16h6" stroke="#43e6b0" stroke-width="3" stroke-linecap="round"/></svg>
+      Linked
+    </a>
+    <div class="links"><a class="keep" href="index.html">Home</a><a class="keep" href="terms.html">Terms</a></div>
+  </nav>
+</div>
+<main class="doc">
+  <h1>Privacy Policy</h1>
+  <p class="up">Last updated: November 30, 2026</p>
+
+  <h2>1. Who we are</h2>
+  <p>Linked is a Discord bot run by 0utriched ("we"). This policy explains what data Linked collects, why, and what happens to it. It should be read together with our <a href="terms.html">Terms of Service</a>.</p>
+
+  <h2>2. What we collect</h2>
+  <p><strong>While you're in a call</strong>, Linked receives from Discord and uses:</p>
+  <ul>
+    <li>your user ID, display name and avatar</li>
+    <li>the text, attachments, stickers and reply references you send in a call channel</li>
+    <li>the IDs and names of the servers involved, and the channel ID</li>
+  </ul>
+  <p><strong>When you use commands</strong>, we receive the command and anything you enter with it, such as a user ID or a report reason.</p>
+  <p><strong>What we don't collect:</strong> messages in channels that aren't in a call are only checked for whether they are a command, and are never stored. We don't collect emails, phone numbers, IP addresses or payment details, and we use no analytics, advertising or trackers.</p>
+
+  <h2>3. What we store</h2>
+  <p><strong>Temporarily, in memory only:</strong> the most recent messages of a call (up to 80) are held in memory during the call and for a short time afterwards so that reports can be filed. They are not saved to disk unless a report is filed, and they are wiped when the bot restarts.</p>
+  <p><strong>In our database:</strong></p>
+  <ul>
+    <li><strong>Blocks:</strong> which user blocked which (user IDs)</li>
+    <li><strong>Reports:</strong> reporter and reported user IDs, the reason, server and channel IDs, the time, and a transcript of up to 80 recent messages (names, IDs, server names, message text and links)</li>
+    <li><strong>Moderation records:</strong> bans, timeouts and warnings, with the user ID, reason, staff ID and time</li>
+    <li><strong>Friend requests:</strong> both user IDs, the status and the time</li>
+  </ul>
+
+  <h2>4. How we use it</h2>
+  <ul>
+    <li>to relay messages between channels during calls</li>
+    <li>to let you block people, report them and send friend requests</li>
+    <li>to keep Linked safe by reviewing reports, enforcing rules and stopping repeat abuse</li>
+    <li>to run, secure and fix the bot</li>
+  </ul>
+  <p>We do not sell your data, use it for advertising, or build profiles about you.</p>
+
+  <h2>5. Who can see it</h2>
+  <ul>
+    <li><strong>The other side of a call:</strong> your display name, avatar, messages and attachments.</li>
+    <li><strong>Linked staff:</strong> reports, transcripts and moderation records, which are posted in a private staff channel on Discord.</li>
+    <li><strong>Discord:</strong> Linked runs on Discord, so Discord handles this data under its own Privacy Policy.</li>
+    <li><strong>The person you send a friend request to:</strong> your username. If they accept, their username is sent to you.</li>
+    <li><strong>Legal reasons:</strong> if the law requires it, or to protect someone's safety.</li>
+  </ul>
+  <p>We share data with no one else.</p>
+
+  <h2>6. Things to know</h2>
+  <p>Everything you send in a call goes to strangers, who can save or screenshot it. Editing or deleting your message does not remove the copy that was relayed. Don't share personal information in calls.</p>
+
+  <h2>7. How long we keep it</h2>
+  <ul>
+    <li><strong>Memory data:</strong> short-lived, as described above.</li>
+    <li><strong>Reports and moderation records:</strong> kept as long as needed for safety, moderation and preventing repeat abuse.</li>
+    <li><strong>Blocks and friend records:</strong> kept until you unblock or ask us to delete them.</li>
+  </ul>
+
+  <h2>8. Your choices and rights</h2>
+  <ul>
+    <li>Stop using Linked at any time. Server admins can remove the bot.</li>
+    <li>Use the unblock command to remove your own blocks.</li>
+    <li>Decline any friend request.</li>
+    <li>Contact us to ask what we hold about you, or to have it corrected or deleted. We aim to reply within 30 days. We may keep what we need to enforce a ban or protect others.</li>
+  </ul>
+
+  <h2>9. Security</h2>
+  <p>Our database is stored on a server we control, and access is limited to us and Linked staff. No system is perfectly secure, so we can't promise absolute security.</p>
+
+  <h2>10. Children</h2>
+  <p>Linked is for people old enough to use Discord (13, or higher where local law requires). We don't knowingly collect data from younger users. If we learn that we have, we will delete it and may ban the account.</p>
+
+  <h2>11. Changes</h2>
+  <p>We may update this policy. The date at the top shows the latest version.</p>
+
+  <h2>12. Contact</h2>
+  <p>Questions or requests about your data: message <strong>0utriched</strong> on Discord.</p>
+</main>
+<footer>
+  <div class="wrap"><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><br>Linked is not affiliated with Discord.</div>
+</footer>
+<script src="sky.js"></script>
+</body>
+</html>
