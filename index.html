@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="call.css">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -30,24 +31,10 @@
       <a class="btn p" href="https://discord.com/oauth2/authorize?client_id=1576293331057647716&permissions=536988736&integration_type=0&scope=bot+applications.commands">Add Linked to Discord</a>
       <a class="btn s" href="#how">How it works</a>
     </div>
-    <div class="call" aria-label="Example of a call between two servers">
-      <div class="pane">
-        <div class="ph">#lounge <span>Moonlight Café</span></div>
-        <div class="pb">
-          <p class="sys" style="--d:2s">📞 Connected to Rin</p>
-          <div class="m" style="--d:2.6s"><div class="av" style="background:#5865f2">S</div><div><b>Sam</b><p>hey, where are you chatting from?</p></div></div>
-          <div class="m" style="--d:3.8s"><div class="av" style="background:#e0703a">R</div><div><b>Rin</b><p>Lisbon! what about you?</p></div></div>
-        </div>
-      </div>
-      <div class="wire"><span class="chip ring">📞 Looking for a call...</span><span class="chip con">Connected</span></div>
-      <div class="pane">
-        <div class="ph">#chat <span>Pixel Pond</span></div>
-        <div class="pb">
-          <p class="sys" style="--d:2s">📞 Connected to Sam</p>
-          <div class="m" style="--d:3s"><div class="av" style="background:#5865f2">S</div><div><b>Sam</b><p>hey, where are you chatting from?</p></div></div>
-          <div class="m" style="--d:4.2s"><div class="av" style="background:#e0703a">R</div><div><b>Rin</b><p>Lisbon! what about you?</p></div></div>
-        </div>
-      </div>
+    <div class="demo" role="img" aria-label="Animated example: typing l.c connects a channel to another server, two people chat, then the call is hung up">
+      <div class="dh"><span># chat</span><span class="srv">Pixel Pond</span><span class="pill" id="pill">Idle</span></div>
+      <div class="feed" id="feed" aria-hidden="true"></div>
+      <div class="inp" aria-hidden="true"><span id="typed"></span><i class="caret"></i></div>
     </div>
   </header>
 
@@ -127,5 +114,6 @@
   </div>
 </footer>
 <script src="sky.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
