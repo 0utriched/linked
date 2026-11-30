@@ -5,164 +5,127 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linked: call another Discord server</title>
 <meta name="description" content="Linked connects your Discord channel to a channel in a different server for a live chat.">
+<meta name="theme-color" content="#06071a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef1fb;--ink:#14163a;--mute:#555a82;--line:#d3d8f0;--card:#fff;--blurple:#5865f2;--ok:#17896a}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
-a{color:var(--blurple)}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-nav b{font-weight:800;font-size:24px;letter-spacing:-.03em}
-nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-weight:600}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:36px 0 72px}
-h1{font-size:clamp(42px,7vw,76px);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0 0 20px}
-.lead{font-size:20px;color:var(--mute);max-width:34ch;margin:0 0 28px}
-.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
-.btn.p{background:var(--blurple);color:#fff}
-.btn.s{border:2px solid var(--ink);color:var(--ink)}
-.call{display:grid}
-.wire{height:28px;margin-left:31px;border-left:2px dashed var(--blurple)}
-.pane{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ph{padding:10px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;display:flex;justify-content:space-between}
-.ph span{color:var(--mute);font-weight:400}
-.pb{padding:14px 16px;display:grid;gap:12px;font-size:15px}
-.sys{color:var(--ok);font-weight:600;margin:0}
-.m{display:flex;gap:10px;opacity:0;animation:in .5s forwards;animation-delay:var(--d)}
-.m b{display:block;font-size:14px;line-height:1.2}
-.m p{margin:2px 0 0}
-.av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
-@keyframes in{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.m{animation:none;opacity:1}html{scroll-behavior:auto}}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px}
-ol,ul{padding-left:22px;max-width:62ch}
-li{margin:10px 0}
-ol li::marker{font-weight:800;color:var(--blurple)}
-code{background:#e0e4f9;padding:2px 7px;border-radius:6px;font:.88em ui-monospace,Menlo,monospace}
-.cmds{display:grid;grid-template-columns:max-content 1fr;gap:12px 24px;max-width:700px}
-.cmds dt{white-space:nowrap}.cmds dd{margin:0}
-.note{color:var(--mute);max-width:62ch}
-.legal{max-width:70ch}
-.legal small{color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--mute);font-size:15px}
-@media (max-width:820px){.hero{grid-template-columns:1fr;gap:36px}}
-@media (max-width:560px){.cmds{grid-template-columns:1fr;gap:2px}.cmds dd{margin-bottom:12px}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
   <nav>
-    <b>Linked</b>
-    <div><a href="#commands">Commands</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></div>
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="8" cy="16" r="6" stroke="#6b78ff" stroke-width="3"/><circle cx="24" cy="16" r="6" stroke="#a06bff" stroke-width="3"/><path d="M13 16h6" stroke="#43e6b0" stroke-width="3" stroke-linecap="round"/></svg>
+      Linked
+    </div>
+    <div class="links"><a href="#features">Features</a><a href="#commands">Commands</a><a href="#faq">FAQ</a>
+      <a class="btn p sm" href="https://discord.com/oauth2/authorize?client_id=1576293331057647716&permissions=536988736&integration_type=0&scope=bot+applications.commands">Add to Discord</a></div>
   </nav>
 
   <header class="hero">
     <div>
-      <h1>Call another Discord server.</h1>
+      <h1><span class="grad">Call another Discord server.</span></h1>
       <p class="lead">Linked connects your channel to a channel in a different server. Type <code>l.c</code>, get matched, and chat live.</p>
       <a class="btn p" href="https://discord.com/oauth2/authorize?client_id=1576293331057647716&permissions=536988736&integration_type=0&scope=bot+applications.commands">Add Linked to Discord</a>
-      <a class="btn s" href="#commands">See commands</a>
+      <a class="btn s" href="#how">How it works</a>
     </div>
     <div class="call" aria-label="Example of a call between two servers">
       <div class="pane">
         <div class="ph">#lounge <span>Moonlight Café</span></div>
         <div class="pb">
-          <p class="sys">📞 Connected to Rin</p>
-          <div class="m" style="--d:.4s"><div class="av" style="background:#5865f2">S</div><div><b>Sam</b><p>hey, where are you chatting from?</p></div></div>
-          <div class="m" style="--d:1.2s"><div class="av" style="background:#e0703a">R</div><div><b>Rin</b><p>Lisbon! what about you?</p></div></div>
+          <p class="sys" style="--d:2s">📞 Connected to Rin</p>
+          <div class="m" style="--d:2.6s"><div class="av" style="background:#5865f2">S</div><div><b>Sam</b><p>hey, where are you chatting from?</p></div></div>
+          <div class="m" style="--d:3.8s"><div class="av" style="background:#e0703a">R</div><div><b>Rin</b><p>Lisbon! what about you?</p></div></div>
         </div>
       </div>
-      <div class="wire"></div>
+      <div class="wire"><span class="chip ring">📞 Looking for a call...</span><span class="chip con">Connected</span></div>
       <div class="pane">
         <div class="ph">#chat <span>Pixel Pond</span></div>
         <div class="pb">
-          <p class="sys">📞 Connected to Sam</p>
-          <div class="m" style="--d:.8s"><div class="av" style="background:#5865f2">S</div><div><b>Sam</b><p>hey, where are you chatting from?</p></div></div>
-          <div class="m" style="--d:1.6s"><div class="av" style="background:#e0703a">R</div><div><b>Rin</b><p>Lisbon! what about you?</p></div></div>
+          <p class="sys" style="--d:2s">📞 Connected to Sam</p>
+          <div class="m" style="--d:3s"><div class="av" style="background:#5865f2">S</div><div><b>Sam</b><p>hey, where are you chatting from?</p></div></div>
+          <div class="m" style="--d:4.2s"><div class="av" style="background:#e0703a">R</div><div><b>Rin</b><p>Lisbon! what about you?</p></div></div>
         </div>
       </div>
     </div>
   </header>
 
-  <section>
-    <h2>How a call works</h2>
-    <ol>
-      <li>Type <code>l.c</code> or <code>/call</code> in a channel.</li>
-      <li>Linked finds a channel in another server and tells you who you're connected to.</li>
-      <li>Chat. Your messages show up on the other side with your name and avatar, including replies, images and files.</li>
-      <li>Use <code>l.s</code> to skip to someone new, or <code>l.h</code> to hang up.</li>
+  <section id="how">
+    <h2>Four steps to a conversation</h2>
+    <p class="sub">No setup beyond adding the bot. Calls start from any channel it can post in.</p>
+    <ol class="steps">
+      <li><b>Start a call</b><br><span style="color:var(--mute)">Type <code>l.c</code> or <code>/call</code> in a channel.</span></li>
+      <li><b>Get matched</b><br><span style="color:var(--mute)">Linked finds a channel in another server and tells you who you're connected to.</span></li>
+      <li><b>Chat live</b><br><span style="color:var(--mute)">Messages cross over with each person's name and avatar.</span></li>
+      <li><b>Move on</b><br><span style="color:var(--mute)"><code>l.s</code> skips to someone new. <code>l.h</code> hangs up.</span></li>
     </ol>
+  </section>
+
+  <section id="features">
+    <h2>Built for real conversations</h2>
+    <p class="sub">The details that make a call feel like a normal chat instead of a relay.</p>
+    <div class="bento">
+      <div class="f w"><h3>Real names and avatars</h3><p>Every message arrives through a webhook that uses the sender's display name and profile picture, so it reads like they're in your channel.</p></div>
+      <div class="f w"><h3>Replies keep their context</h3><p>Reply to someone and the other side sees a quote of the message you answered, so threads stay easy to follow.</p></div>
+      <div class="f"><h3>Files and media</h3><p>Images, videos, GIFs and files are relayed along with the text.</p></div>
+      <div class="f"><h3>Skip and hang up</h3><p>Not feeling it? Skip to a new match or end the call in one command.</p></div>
+      <div class="f"><h3>Slash or prefix</h3><p>Every command works as <code>l.</code> text or as a slash command.</p></div>
+      <div class="f w"><h3>Friend requests</h3><p>Hit it off? <code>l.fr</code> sends your Discord username to them privately. If they accept, you get theirs.</p></div>
+      <div class="f w"><h3>Calls end themselves</h3><p>After 10 minutes without messages the call hangs up, so channels never stay connected to nobody.</p></div>
+    </div>
   </section>
 
   <section id="commands">
     <h2>Commands</h2>
-    <dl class="cmds">
-      <dt><code>l.c</code> <code>/call</code></dt><dd>Find a call</dd>
-      <dt><code>l.s</code> <code>/skip</code></dt><dd>Skip to someone new</dd>
-      <dt><code>l.h</code> <code>/hangup</code></dt><dd>Hang up or cancel searching</dd>
-      <dt><code>l.fr</code> <code>/friend</code></dt><dd>Send a friend request</dd>
-      <dt><code>l.block</code> <code>/block</code></dt><dd>Block someone for good</dd>
-      <dt><code>l.unblock</code> <code>/unblock</code></dt><dd>Unblock someone</dd>
-      <dt><code>l.report</code> <code>/report</code></dt><dd>Report someone to staff</dd>
-      <dt><code>l.commands</code> <code>/commands</code></dt><dd>Show every command</dd>
-    </dl>
-    <p class="note">To pick who a command applies to, reply to their message, paste their user ID, or choose from the menu when several people are on the other side.</p>
+    <p class="sub">To pick who a command applies to, reply to their message, paste their user ID, or choose from the menu when several people are on the other side.</p>
+    <div class="term">
+      <div class="tb">Linked commands</div>
+      <div class="row"><div><code>l.c</code> <code>/call</code></div><div>Find a call</div></div>
+      <div class="row"><div><code>l.s</code> <code>/skip</code></div><div>Skip to someone new</div></div>
+      <div class="row"><div><code>l.h</code> <code>/hangup</code></div><div>Hang up or cancel searching</div></div>
+      <div class="row"><div><code>l.fr</code> <code>/friend</code></div><div>Send a friend request</div></div>
+      <div class="row"><div><code>l.block</code> <code>/block</code></div><div>Block someone for good</div></div>
+      <div class="row"><div><code>l.unblock</code> <code>/unblock</code></div><div>Unblock someone</div></div>
+      <div class="row"><div><code>l.report</code> <code>/report</code></div><div>Report someone to staff</div></div>
+      <div class="row"><div><code>l.commands</code> <code>/commands</code></div><div>Show every command</div></div>
+    </div>
   </section>
 
   <section>
-    <h2>Staying safe</h2>
-    <ul>
-      <li>Blocked people can never be matched with you. If you end up in a call anyway, their messages are hidden.</li>
-      <li>Reports send the person's name and ID, your reason and recent messages to Linked staff, who can warn, time out or ban.</li>
-      <li>Calls end after 10 minutes without messages.</li>
-      <li>Discord invite links are removed from relayed messages.</li>
-    </ul>
+    <h2>Safety, built in</h2>
+    <p class="sub">You're talking to strangers, so the tools to stay in control are always one command away.</p>
+    <div class="two">
+      <div class="f"><h3>Block for good</h3><p>Blocked people are never matched with you again. If you end up in a call anyway, their messages are hidden.</p></div>
+      <div class="f"><h3>Reports reach staff</h3><p>A report sends the person's name and ID, your reason and recent messages to Linked staff, who can warn, time out or ban.</p></div>
+      <div class="f"><h3>No invite spam</h3><p>Discord invite links are removed from relayed messages.</p></div>
+      <div class="f"><h3>Your side is protected</h3><p>Mentions never ping across servers, and calls only run in channels you choose.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Is Linked free?</summary><p>Yes. Linked is free to add and use.</p></details>
+    <details><summary>Can the other side see who I am?</summary><p>They see your Discord display name, avatar and messages. Your username is shared only if you send a friend request.</p></details>
+    <details><summary>Do edits and deletes sync?</summary><p>No. Once a message has been relayed it stays on the other side, and others can screenshot it, so don't share personal information.</p></details>
+    <details><summary>What happens if the bot restarts?</summary><p>Active calls end. Blocks, bans and reports are saved and carry over.</p></details>
+    <details><summary>How do I get help or appeal a ban?</summary><p>Message <strong>0utriched</strong> on Discord.</p></details>
   </section>
 
   <section>
     <h2>For server admins</h2>
-    <p class="note">In the channel you use for calls, Linked needs <strong>Send Messages</strong>, <strong>Embed Links</strong>, <strong>Attach Files</strong>, <strong>Read Message History</strong> and <strong>Manage Webhooks</strong>. Without Manage Webhooks it can't show people's names and avatars. Removing the bot or its permissions ends calls in your server.</p>
+    <p class="sub">In the channel you use for calls, Linked needs these permissions:</p>
+    <ul class="ck"><li>Send Messages</li><li>Embed Links</li><li>Attach Files</li><li>Read Message History</li><li>Manage Webhooks (needed to show names and avatars)</li></ul>
     <a class="btn p" href="https://discord.com/oauth2/authorize?client_id=1576293331057647716&permissions=536988736&integration_type=0&scope=bot+applications.commands">Add Linked to Discord</a>
-  </section>
-
-  <section id="terms" class="legal">
-    <h2>Terms of Service</h2>
-    <p><small>Last updated: November 30, 2026</small></p>
-    <ul>
-      <li>Linked connects channels in different servers for live chats. By adding the bot or chatting in a call, you agree to these terms and to Discord's Terms and Community Guidelines. You must be old enough to use Discord.</li>
-      <li>Your messages, display name, avatar and attachments are copied to the other channel. Edits and deletes aren't synced, and others can save what you send. You are responsible for what you post.</li>
-      <li>Don't harass, threaten or post hate speech, sexual content involving minors, sexually explicit or extremely graphic content, other people's personal information, spam, scams or malware. Don't evade blocks, timeouts or bans, and don't abuse reports or commands.</li>
-      <li>Blocking stops you being matched with that person and hides their messages if you meet anyway. Reports send the reported person's name and ID, your reason and up to 80 recent messages to staff. False reports can lead to action.</li>
-      <li>Staff may warn, time out or ban users from Linked at any time. This applies to Linked only, not your Discord account. To appeal, contact us.</li>
-      <li>A friend request shares your username with the other person. If they accept, theirs is shared with you.</li>
-      <li>Linked is free and provided as is. It may go offline or restart at any time, which ends active calls. To the extent the law allows, we aren't liable for what users say or for losses from downtime.</li>
-      <li>We may update these terms. Using Linked after a change means you accept it.</li>
-    </ul>
-  </section>
-
-  <section id="privacy" class="legal">
-    <h2>Privacy Policy</h2>
-    <p><small>Last updated: November 30, 2026</small></p>
-    <ul>
-      <li>In a call, Linked handles your user ID, display name, avatar, messages, attachments and stickers, plus server and channel IDs. Messages outside calls are ignored and never stored.</li>
-      <li>The last 80 messages of a call are kept in memory only and wiped when the bot restarts. They are saved only if someone files a report.</li>
-      <li>Our database stores blocks (user IDs), friend requests, reports (IDs, reason, transcript) and moderation records (bans, timeouts, warnings).</li>
-      <li>We use this data to run calls, enforce the rules and handle reports. We don't sell data, show ads or use trackers.</li>
-      <li>It is seen by the other side of your call, Linked staff (reports go to a private staff channel) and Discord, which hosts the platform. We share it otherwise only if the law requires it or to protect someone's safety.</li>
-      <li>Reports and moderation records are kept as long as needed for safety. Blocks and friend records stay until you unblock or ask us to delete them.</li>
-      <li>To see, correct or delete your data, contact us. We may keep what we need to enforce a ban.</li>
-      <li>Linked is not for children under Discord's minimum age.</li>
-    </ul>
   </section>
 </div>
 
 <footer>
-  <div class="wrap">Linked is not affiliated with Discord. Contact: [YOUR DISCORD USERNAME]</div>
+  <div class="wrap">
+    <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><br>
+    Linked is not affiliated with Discord. Contact: 0utriched on Discord
+  </div>
 </footer>
+<script src="sky.js"></script>
 </body>
 </html>
